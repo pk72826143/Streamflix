@@ -1,13 +1,20 @@
 name: IPTV channel synchronization
+
 on:
   workflow_dispatch:
   schedule:
     - cron: '0 3 * * *'
+
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - env:
+      - name: Synchronize IPTV channels
+        env:
           URL: ${{ secrets.SUPABASE_URL }}
           KEY: ${{ secrets.IPTV_SYNC_KEY }}
-        run: curl --fail-with-body -sS -X POST "$URL/functions/v1/iptv" -H "x-sync-key: $KEY" -H 'Content-Type: application/json' -d '{}'
+        run: |
+          curl --fail-with-body -sS -X POST "$URL/functions/v1/iptv" \
+            -H "x-sync-key: $KEY" \
+            -H "Content-Type: application/json" \
+            -d '{}'
